@@ -45,14 +45,10 @@ const rules: KarabinerRules[] = [
       //          key_code: "tab",
       //          modifiers: {
       //            mandatory: ["left_command"],
-      //          },
+      //          }
       //        },
       //        to: [
-      //          {
-      //            key_code: "tab",
-      //          },
-      //        ],
-      //      },
+      //          { //            key_code: "tab", //          }, //        ], //      },
     ],
   },
   ...createHyperSubLayers({
@@ -64,17 +60,15 @@ const rules: KarabinerRules[] = [
       t: open("https://x.com"),
       y: open("https://news.ycombinator.com"),
     },
-    // o = "Open" applications
+    // o = "Open" application
     d: {
+      u: app("Claude"),
       k: app("Google Chrome"),
       j: app("Visual Studio Code"),
       m: app("mattermost"),
       o: app("Obsidian"),
-      i: app("iTerm"),
+      i: app("Ghostty"),
       y: app("Youtube Music"),
-      l: open(
-        "raycast://extensions/stellate/mxstbr-commands/open-mxs-is-shortlink"
-      ),
     },
 
     // TODO: This doesn't quite work yet.
@@ -92,6 +86,35 @@ const rules: KarabinerRules[] = [
     //   `,
     // },
 
+    // symbols
+    f: {
+      j: {
+        description: 'Cmd + `',
+        to: [
+          {
+            key_code: 'grave_accent_and_tilde',
+            modifiers: ['left_command'],
+          },
+        ],
+      },
+      open_bracket: {
+        description: 'Symbol: ~',
+        to: [
+          {
+            key_code: 'grave_accent_and_tilde',
+            modifiers: ['right_shift'],
+          },
+        ],
+      },
+      close_bracket: {
+        description: 'Symbol: `',
+        to: [
+          {
+            key_code: 'grave_accent_and_tilde',
+          },
+        ],
+      },
+    },
     // w = "Window"
     w: {
       semicolon: {
